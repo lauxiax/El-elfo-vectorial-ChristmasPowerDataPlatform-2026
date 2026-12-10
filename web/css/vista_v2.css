@@ -1,0 +1,77 @@
+.vista-v2 header {
+  padding-top: 85px;
+}
+
+.vista-v2 .guirnalda-superior {
+  top: 10px;
+  bottom: auto;
+}
+
+@media (min-width: 801px) {
+  body.vista-v2 {
+    display: grid;
+    grid-template-columns: minmax(260px, 34%) minmax(0, 1fr);
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .vista-v2 header {
+    display: flex;
+    align-items: center;
+    padding: 85px 24px 90px;
+  }
+
+  .vista-v2 .cabecera {
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+  }
+
+  .vista-v2 .titulo {
+    width: 100%;
+  }
+
+  .vista-v2 .titulo .sub {
+    width: auto;
+    text-align: center;
+  }
+
+  .vista-v2 main {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 24px;
+  }
+
+  .vista-v2 .chat {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .vista-v2 .chat::before {
+    position: fixed;
+    top: 4px;
+    left: 34%;
+    width: 64px;
+    height: 70px;
+  }
+
+  .vista-v2 .entrada input {
+    min-width: 0;
+  }
+
+  .vista-v2 details {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .vista-v2 details[open] {
+    max-height: 35%;
+  }
+}

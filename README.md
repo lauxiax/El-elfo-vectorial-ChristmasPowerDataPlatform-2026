@@ -56,6 +56,8 @@ En un entorno local `TrustServerCertificate=yes` evita errores con un certificad
 
 Ejecuta `.\lanzar_elfo.bat` desde PowerShell o abre el archivo con doble clic. El lanzador reutiliza `ELFO_OPENAI_KEY` si ya está definida; si no, pide la clave. Cuando la solicite, pega solo la clave. Después abre [http://127.0.0.1:8000](http://127.0.0.1:8000) y prueba «mi abuela siempre tiene frío». Deja abierta la ventana del servidor; `Ctrl+C` lo detiene.
 
+En pantallas anchas, el chat aparece a la derecha y la conversación se desplaza dentro de su panel. En pantallas estrechas utiliza la disposición vertical. El enlace anterior `/v2` sigue abriendo la misma página.
+
 La credencial de SQL Server genera embeddings y `ELFO_OPENAI_KEY` permite a Python redactar respuestas. Para cambiar la clave sin reconstruir el catálogo, actualiza ambas por separado:
 
 1. En SSMS, ejecuta la consulta con la clave nueva, sin guardar ni compartirla:

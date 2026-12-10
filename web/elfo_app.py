@@ -57,74 +57,7 @@ def mensajes_llm(deseo, contexto):
 
 PAGE = r"""<!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>El taller del elfo</title>
-<style>
-:root{--rojo:#b71c24;--verde:#14804a;--oro:#e8b83e}
-*{box-sizing:border-box}
-body{margin:0;font-family:"Segoe UI",Arial,sans-serif;color:#2a2a2a;min-height:100vh;
- background:#fff8f0}
-#nieve,#confeti{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none}
-#nieve{z-index:0}#confeti{z-index:5}
-header{position:relative;z-index:1;text-align:center;color:#fff;padding:20px 16px 90px;
- background:linear-gradient(180deg,#7d1217,#b71c24)}
-.cabecera{display:flex;align-items:center;justify-content:center;gap:20px;max-width:900px;margin:auto}
-.personajes{width:190px;height:120px;object-fit:contain;filter:drop-shadow(0 5px 5px rgba(0,0,0,.2))}
-.personajes-col{display:flex;flex-direction:column;align-items:center}
-.logo{display:block;margin:6px auto 0;height:50px;max-width:230px;object-fit:contain;background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 4px 8px rgba(0,0,0,.25)}
-.guirnalda{position:absolute;left:0;right:0;bottom:10px;height:58px;display:flex;justify-content:space-around;align-items:flex-start;pointer-events:none;
- border-top:2px solid #e8c9a0;border-radius:50% 50% 0 0/12px 12px 0 0}
-.guirnalda i{position:relative;display:block;width:34px;height:44px;margin-top:8px;transform-origin:50% -8px;
- background:url(@@galleta@@) center/contain no-repeat;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));animation:balanceo 3s ease-in-out infinite}
-.guirnalda i::before{content:"";position:absolute;top:-8px;left:50%;width:2px;height:10px;background:#e8c9a0}
-.guirnalda i:nth-child(even){margin-top:14px;animation-delay:-1.5s}
-@keyframes balanceo{50%{transform:rotate(7deg)}0%,100%{transform:rotate(-7deg)}}
-.chat{position:relative}
-.chat::before{content:"";position:absolute;top:-30px;left:-26px;width:80px;height:88px;pointer-events:none;z-index:2;
- background:url(@@adorno_elfo@@) no-repeat center/contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
-@media (max-width:600px){.chat::before{width:60px;height:66px;top:-26px;left:-10px}}
-h1{margin:0;font-size:38px;text-shadow:0 3px 0 rgba(0,0,0,.25)}
-.sub{font-size:17px;opacity:.9;margin-top:4px;text-align:right}
-.titulo{width:max-content;max-width:100%}.titulo .sub{width:0;min-width:100%}   /* el subtitulo toma el ancho del titulo */
-main{position:relative;z-index:1;max-width:900px;margin:14px auto 20px;padding:0 16px}
-.chat{background:#fff;border:4px solid var(--rojo);border-radius:22px;padding:46px 18px 18px;
- box-shadow:0 10px 30px rgba(0,0,0,.18);min-height:340px}
-.msg{max-width:82%;padding:12px 16px;border-radius:18px;margin:10px 0;font-size:19px;line-height:1.45;
- white-space:pre-wrap}
-.tu{margin-left:auto;background:var(--rojo);color:#fff;border-bottom-right-radius:4px}
-.elfo{background:#eef6ef;border:2px solid var(--verde);border-bottom-left-radius:4px}
-.quien{font-size:13px;font-weight:700;color:var(--verde);display:block;margin-bottom:2px}
-.estado{font-size:16px;color:var(--verde);font-style:italic}
-.estado span{display:inline-block;animation:salto 1s infinite}
-.estado span:nth-child(2){animation-delay:.15s}.estado span:nth-child(3){animation-delay:.3s}
-@keyframes salto{50%{transform:translateY(-6px)}}
-#regalos{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px;margin:6px 0}
-.gift{background:#fff;border:2px solid var(--rojo);border-radius:12px;padding:8px 9px;position:relative;
- box-shadow:0 6px 14px rgba(0,0,0,.12);transition:opacity .5s,transform .5s}
-.gift.oculta{opacity:0;transform:translateY(18px) scale(.97)}
-.gift{border-color:var(--rojo)}
-.gift:nth-child(even){border-color:var(--oro)}
-.gift .n{position:absolute;top:-11px;left:-7px;width:26px;height:26px;border-radius:50%;background:var(--oro);
- font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
-.gift b{font-size:13px;display:block;margin-top:4px;line-height:1.2}.gift .p{font-size:13px;color:var(--rojo);font-weight:700}
-.gift .d{font-size:11px;color:#666}
-@keyframes entra{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
-.entrada{display:flex;gap:10px;margin-top:14px}
-input[type=text]{flex:1;font-size:20px;padding:12px 14px;border:3px solid var(--oro);border-radius:14px;background:#fffdf4}
-input[type=text]:focus{outline:none;border-color:var(--rojo)}
-button{font-size:20px;font-weight:700;color:#fff;background:var(--rojo);border:0;border-radius:14px;
- padding:12px 24px;cursor:pointer;box-shadow:0 4px 0 #7d1217}
-button:disabled{background:#8a8a8a;box-shadow:0 4px 0 #5c5c5c;cursor:wait}
-.op{font-size:14px;color:#555;margin-top:8px;display:inline-block;margin-right:16px}
-.op[aria-disabled=true]{color:#999;pointer-events:none}
-details{margin-top:14px;background:#f6f1e7;border-radius:14px;padding:10px 14px}
-summary{font-size:17px;cursor:pointer}
-pre{white-space:pre-wrap;font-size:13px;background:#fff;border:1px solid #ddd;padding:8px;border-radius:8px;max-height:300px;overflow:auto}
-@media (max-width:600px){
-  .cabecera{gap:10px}.personajes{width:100px;height:85px}
-  h1{font-size:27px}.sub{font-size:14px}
-  .entrada{flex-wrap:wrap}.entrada input{min-width:0}.entrada button{padding:10px 16px}
-}
-@media (prefers-reduced-motion:reduce){.msg{animation:none}.gift{transition:none}.estado span{animation:none}}
-</style></head><body>
+<link rel="stylesheet" href="/css/estilos.css"><link rel="stylesheet" href="/css/vista_v2.css"></head><body class="vista-v2">
 <canvas id="nieve"></canvas><canvas id="confeti"></canvas>
 <header>
 <div class="cabecera">
@@ -132,9 +65,10 @@ pre{white-space:pre-wrap;font-size:13px;background:#fff;border:1px solid #ddd;pa
 <img class="logo" src="@@logo@@" alt="Cienciaterapia" onerror="this.style.display='none'"></div>
 <div class="titulo"><h1>El taller del elfo vectorial</h1>
 <div class="sub">Cómo pasar de buscar por palabras a buscar<br>por significado con SQL Server 2025 y OpenAI.</div>
-<div class="sub"><i>Por Laura Varela</i></div></div>
+<div class="sub"><i>Por Laura Varela Avellanal</i></div></div>
 </div>
-<div class="guirnalda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></header>
+<div class="guirnalda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="guirnalda guirnalda-superior" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></header>
 <main><div class="chat" id="chat">
 <div class="msg elfo"><span class="quien">Elfo</span>¡Ho ho ho! Cuéntame un deseo o una carta a Papá Noel y buscaré el regalo por su significado.</div>
 </div>
@@ -179,17 +113,22 @@ function confeti(){
       x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();}
     if(++n<130)requestAnimationFrame(paso);else x.clearRect(0,0,c.width,c.height);})();
 }
+function mostrarEnChat(elemento){
+  const chat=$('chat');
+  if(document.body.classList.contains('vista-v2')&&getComputedStyle(chat).overflowY==='auto')chat.scrollTop=chat.scrollHeight;
+  else elemento.scrollIntoView({behavior:'smooth',block:'end'});
+}
 function burbuja(quien,texto){
   const d=document.createElement('div');d.className='msg '+(quien==='tu'?'tu':'elfo');
   if(quien!=='tu'){const q=document.createElement('span');q.className='quien';q.textContent='Elfo';d.appendChild(q);}
   const t=document.createElement('span');t.textContent=texto;d.appendChild(t);
-  $('chat').appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});return t;
+  $('chat').appendChild(d);mostrarEnChat(d);return t;
 }
 function ponerEstado(texto){
   quitarEstado();
   const d=document.createElement('div');d.className='msg elfo estado';d.id='estado';
   d.innerHTML=texto+'<span>.</span><span>.</span><span>.</span>';
-  $('chat').appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});
+  $('chat').appendChild(d);mostrarEnChat(d);
 }
 function quitarEstado(){const e=$('estado');if(e)e.remove();}
 function limpiarBastidores(){
@@ -206,7 +145,7 @@ function pintarRegalos(regalos){
     const p=document.createElement('div');p.className='p';p.textContent=r.precio+' EUR';e.appendChild(p);
     const s=document.createElement('div');s.className='d';s.textContent='distancia '+r.distancia.toFixed(3);e.appendChild(s);
     g.appendChild(e);});
-  $('chat').appendChild(g);g.scrollIntoView({behavior:'smooth',block:'end'});
+  $('chat').appendChild(g);mostrarEnChat(g);
 }
 /* Escritura: el texto llega por streaming y se va revelando con efecto de escritura.
    Llega a medida que el modelo lo genera. */
@@ -214,7 +153,11 @@ async function escribir(destino,resp){
   const lector=resp.body.getReader(),dec=new TextDecoder();
   let objetivo='',mostrado=0,fin=false;
   const reloj=setInterval(()=>{
-    if(mostrado<objetivo.length){mostrado=Math.min(objetivo.length,mostrado+2);destino.textContent=objetivo.slice(0,mostrado);}
+    if(mostrado<objetivo.length){
+      const chat=$('chat'),seguir=document.body.classList.contains('vista-v2')&&chat.scrollHeight-chat.scrollTop-chat.clientHeight<40;
+      mostrado=Math.min(objetivo.length,mostrado+2);destino.textContent=objetivo.slice(0,mostrado);
+      if(seguir)chat.scrollTop=chat.scrollHeight;
+    }
     else if(fin){clearInterval(reloj);}
   },25);
   let buf='';
@@ -356,9 +299,16 @@ class Manejador(BaseHTTPRequestHandler):
         return json.loads(self.rfile.read(n))
 
     def do_GET(self):
-        if self.path == "/":
+        if self.path in ("/", "/v2"):
             self._enviar(200, "text/html; charset=utf-8",
                          re.sub(r"@@(\w+)@@", lambda m: RUTAS_IMAGEN[m.group(1)], PAGE).encode("utf-8"))
+        elif self.path == "/css/estilos.css":
+            css = (Path(__file__).parent / "css" / "estilos.css").read_text(encoding="utf-8")
+            self._enviar(200, "text/css; charset=utf-8",
+                         re.sub(r"@@(\w+)@@", lambda m: RUTAS_IMAGEN[m.group(1)], css).encode("utf-8"))
+        elif self.path == "/css/vista_v2.css":
+            self._enviar(200, "text/css; charset=utf-8",
+                         (Path(__file__).parent / "css" / "vista_v2.css").read_bytes())
         elif self.path in IMAGENES:
             try:
                 archivo, tipo = IMAGENES[self.path]
