@@ -83,16 +83,24 @@ No guardes ni compartas claves reales. Cambiar solo una de las dos credenciales 
 Con la aplicación detenida, prueba la conexión SQL sin llamar a OpenAI:
 
 ```powershell
-.\.venv\Scripts\python.exe test_conexion.py
+.\.venv\Scripts\python.exe tests\test_conexion.py
 ```
 
-El verificador completo requiere `ELFO_OPENAI_KEY` y realiza una llamada de pago a OpenAI:
+Las pruebas unitarias no necesitan conexión a SQL Server ni llaman a OpenAI:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+El verificador completo comprueba SQL y requiere `ELFO_OPENAI_KEY`; realiza una llamada de pago a OpenAI:
 
 ```powershell
 $clave = Read-Host 'Pega SOLO tu clave de OpenAI' -AsSecureString
 $env:ELFO_OPENAI_KEY = [System.Net.NetworkCredential]::new('', $clave).Password
-.\.venv\Scripts\python.exe verificar_setup.py
+.\.venv\Scripts\python.exe tests\verificar_setup.py
 ```
+
+Los scripts y las pruebas Python están en `tests\`. La prueba de conexión SQL no utiliza la API; el verificador completo sí genera una respuesta para comprobarla.
 
 | Problema | Qué revisar |
 |---|---|
