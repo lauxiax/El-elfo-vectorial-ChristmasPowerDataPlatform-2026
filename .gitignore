@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+sql/00_config_PRIVADO_con_clave_v2.sql
+.privado/
+.context/
+PREGUNTAS_CHARLA.md
